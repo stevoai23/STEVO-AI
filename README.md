@@ -1,1 +1,1 @@
-# STEVO-AI
+# STEVO lite 
