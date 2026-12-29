@@ -1,140 +1,35 @@
- <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>STEVO Lite</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#eef2f7;color:#111}
-.hero{background:linear-gradient(135deg,#00c853,#00b0ff,#7c4dff,#ff4081);background-size:300% 300%;animation:move 7s infinite;color:#fff;text-align:center;padding:38px 18px;border-radius:0 0 36px 36px;box-shadow:0 10px 30px #0003}
-@keyframes move{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.logo{font-size:58px;animation:bounce 2s infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.hero h1{margin:5px;font-size:42px;letter-spacing:1px}
-.card{background:#fff;margin:16px;padding:20px;border-radius:26px;box-shadow:0 10px 30px #0002}
-input,select,textarea,button{width:100%;padding:15px;margin:7px 0;border:1px solid #ddd;border-radius:16px;font-size:16px;background:#fff}
-button{background:linear-gradient(135deg,#00c853,#0091ea);color:#fff;border:0;font-weight:bold;font-size:17px;cursor:pointer}
-.grey{background:#e4e6eb;color:#111}
-.red{background:linear-gradient(135deg,#ff1744,#ff6d00)}
-.pink{background:linear-gradient(135deg,#ff4081,#7c4dff)}
-.tabs,.flex{display:flex;gap:8px}
-.tabs button{flex:1}
-.flex select{width:46%}
-.post{background:#f7f9fc;padding:16px;border-radius:20px;margin:12px 0;border:1px solid #edf0f4}
-.row{display:flex;gap:12px;align-items:center}
-.ava{width:64px;height:64px;min-width:64px;border-radius:50%;background:linear-gradient(135deg,#ff9100,#ff0080,#7c4dff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:bold;object-fit:cover;border:3px solid #00e676}
-.small{color:#65676b;font-size:13px}
-.nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 20px #0002;z-index:9}
-.nav button{background:#fff;color:#111;border-radius:0;margin:0;font-size:12px;padding:10px 1px}
-main{padding-bottom:90px}
-img.pic{width:100%;border-radius:18px}
-.stories{display:flex;gap:14px;overflow:auto;padding:4px}
-.story{text-align:center;font-size:12px}
-.badge{background:#00c853;color:#fff;padding:4px 9px;border-radius:20px;font-size:12px}
-.actions{display:flex;gap:8px}
-.actions button{font-size:14px;padding:11px}
-</style>
-</head>
-<body>
-<div class="hero">
-<div class="logo">💬</div>
-<h1>STEVO Lite</h1>
-<div>🌍 Meet • Chat • Post • Connect Worldwide</div>
-</div>
-<main id="app"></main>
-<div class="nav" id="nav" style="display:none">
-<button onclick="home()">🏠<br>Home</button>
-<button onclick="meet()">👥<br>Meet</button>
-<button onclick="chats()">💬<br>Chats</button>
-<button onclick="groups()">👨‍👩‍👧<br>Groups</button>
-<button onclick="profile()">👤<br>Profile</button>
-</div>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>STEVO LITE</title>
+<style>body{font-family:Arial;margin:0;background:#0f172a;color:#fff}header{background:#075e54;padding:15px;font-size:22px;font-weight:bold;position:sticky;top:0}.card{background:#1e293b;margin:12px;padding:14px;border-radius:14px}input,textarea{width:92%;padding:12px;margin:6px 0;border-radius:10px;border:0}button{background:#25d366;border:0;padding:12px 16px;border-radius:10px;font-weight:bold;margin:4px}nav{position:fixed;bottom:0;left:0;right:0;background:#111827;display:flex;justify-content:space-around;padding:8px}nav button{background:none;color:#fff;font-size:13px}#app{padding-bottom:80px}.small{color:#cbd5e1;font-size:13px}.me{text-align:right}.bubble{background:#075e54;display:inline-block;padding:9px;border-radius:12px;margin:4px}.them{background:#334155}</style></head>
+<body><header>STEVO LITE</header><div id="app"></div>
 <script>
-const C="🇳🇬 Nigeria +234|🇬🇭 Ghana +233|🇰🇪 Kenya +254|🇿🇦 South Africa +27|🇨🇲 Cameroon +237|🇨🇮 Côte d'Ivoire +225|🇸🇳 Senegal +221|🇲🇱 Mali +223|🇧🇫 Burkina Faso +226|🇳🇪 Niger +227|🇹🇬 Togo +228|🇧🇯 Benin +229|🇱🇷 Liberia +231|🇸🇱 Sierra Leone +232|🇬🇳 Guinea +224|🇬🇲 Gambia +220|🇪🇬 Egypt +20|🇲🇦 Morocco +212|🇩🇿 Algeria +213|🇹🇳 Tunisia +216|🇱🇾 Libya +218|🇸🇩 Sudan +249|🇪🇹 Ethiopia +251|🇺🇬 Uganda +256|🇹🇿 Tanzania +255|🇷🇼 Rwanda +250|🇸🇴 Somalia +252|🇿🇲 Zambia +260|🇿🇼 Zimbabwe +263|🇧🇼 Botswana +267|🇳🇦 Namibia +264|🇦🇴 Angola +244|🇲🇿 Mozambique +258|🇲🇬 Madagascar +261|🇨🇩 DR Congo +243|🇨🇬 Congo +242|🇬🇦 Gabon +241|🇬🇧 United Kingdom +44|🇮🇪 Ireland +353|🇫🇷 France +33|🇩🇪 Germany +49|🇮🇹 Italy +39|🇪🇸 Spain +34|🇵🇹 Portugal +351|🇳🇱 Netherlands +31|🇧🇪 Belgium +32|🇨🇭 Switzerland +41|🇦🇹 Austria +43|🇸🇪 Sweden +46|🇳🇴 Norway +47|🇩🇰 Denmark +45|🇫🇮 Finland +358|🇵🇱 Poland +48|🇬🇷 Greece +30|🇺🇦 Ukraine +380|🇷🇺 Russia +7|🇹🇷 Türkiye +90|🇺🇸 USA +1|🇨🇦 Canada +1|🇲🇽 Mexico +52|🇧🇷 Brazil +55|🇦🇷 Argentina +54|🇨🇱 Chile +56|🇨🇴 Colombia +57|🇵🇪 Peru +51|🇻🇪 Venezuela +58|🇯🇲 Jamaica +1876|🇹🇹 Trinidad +1868|🇧🇸 Bahamas +1242|🇭🇹 Haiti +509|🇨🇺 Cuba +53|🇦🇪 UAE +971|🇸🇦 Saudi Arabia +966|🇶🇦 Qatar +974|🇰🇼 Kuwait +965|🇴🇲 Oman +968|🇧🇭 Bahrain +973|🇮🇱 Israel +972|🇯🇴 Jordan +962|🇱🇧 Lebanon +961|🇮🇶 Iraq +964|🇮🇷 Iran +98|🇮🇳 India +91|🇵🇰 Pakistan +92|🇧🇩 Bangladesh +880|🇳🇵 Nepal +977|🇱🇰 Sri Lanka +94|🇨🇳 China +86|🇯🇵 Japan +81|🇰🇷 South Korea +82|🇮🇩 Indonesia +62|🇲🇾 Malaysia +60|🇸🇬 Singapore +65|🇹🇭 Thailand +66|🇻🇳 Vietnam +84|🇵🇭 Philippines +63|🇦🇺 Australia +61|🇳🇿 New Zealand +64".split('|').map(x=>{let a=x.split(' +');return[a[0],'+'+a[1]]});
-let me=JSON.parse(localStorage.stevoMe||'null');
-let users=JSON.parse(localStorage.stevoUsers||'[]');
-let people=[["Ada","Nigeria","Lagos",22],["James","United Kingdom","London",26],["Maria","Spain","Madrid",24],["Raj","India","Mumbai",25],["Aisha","UAE","Dubai",23],["Lucas","Brazil","São Paulo",27],["Yuki","Japan","Tokyo",24],["Fatima","Morocco","Casablanca",23]];
-function opts(){return C.map(x=>`<option value="${x[1]}">${x[0]} ${x[1]}</option>`).join('')}
-function auth(mode='in'){
-nav.style.display='none';
-app.innerHTML=`<div class="card">
-<div class="tabs"><button onclick="auth('in')">Sign In</button><button class="grey" onclick="auth('up')">Register</button></div>
-${mode=='in'?`<h2>Welcome back 👋</h2>
-<div class="flex"><select id="cc">${opts()}</select><input id="ph" type="tel" placeholder="Phone number"></div>
-<input id="p" type="password" placeholder="Password">
-<button onclick="signin()">Sign In</button>
-<p class="small">Choose your country code. Any country can sign in.</p>`
-:`<h2>Create your account 🌍</h2>
-<input id="n" placeholder="Full name">
-<input id="u" placeholder="Username">
-<div class="flex"><select id="cc">${opts()}</select><input id="ph" type="tel" placeholder="Phone number"></div>
-<input id="email" type="email" placeholder="Email">
-<input id="age" type="number" placeholder="Age">
-<select id="g"><option value="">Gender</option><option>Male</option><option>Female</option></select>
-<input id="country" placeholder="Country">
-<input id="city" placeholder="City">
-<label>Profile picture<input id="pic" type="file" accept="image/*"></label>
-<input id="p" type="password" placeholder="Create password">
-<button onclick="reg()">Register FREE</button>`}
-</div>
-<div class="card"><h3>🔥 Why STEVO Lite?</h3><p>👥 Meet people worldwide</p><p>💬 Chat instantly</p><p>📸 Post photos</p><p>👨‍👩‍👧 Create groups</p></div>`;
-}
-function phone(){return cc.value+ph.value.replace(/^0/,'').replace(/\s/g,'')}
-function reg(){
-if(!n.value||!u.value||!ph.value||!p.value)return alert('Fill name, username, phone and password');
-let save=img=>{me={n:n.value,u:u.value,ph:phone(),pass:p.value,email:email.value,age:age.value,g:g.value,country:country.value,city:city.value,img:img};users=users.filter(x=>x.ph!=me.ph);users.push(me);localStorage.stevoUsers=JSON.stringify(users);localStorage.stevoMe=JSON.stringify(me);start()};
-if(pic.files[0]){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(pic.files[0])}else save('');
-}
-function signin(){
-let found=users.find(x=>x.ph==phone()&&x.pass==p.value);
-if(!found)return alert('Account not found. Register first, or check your country code and password.');
-me=found;localStorage.stevoMe=JSON.stringify(me);start();
-}
-function start(){nav.style.display='flex';home()}
-function ava(name,img){return img?`<img class="ava" src="${img}">`:`<div class="ava">${name[0]}</div>`}
-function home(){
-let posts=JSON.parse(localStorage.posts5||'[]');
-app.innerHTML=`<div class="card"><h3>✨ Stories</h3><div class="stories">${people.map(x=>`<div class="story">${ava(x[0])}${x[0]}</div>`).join('')}</div></div>
-<div class="card"><div class="row">${ava(me.n,me.img)}<div><b>${me.n}</b> <span class="badge">Online</span><div class="small">@${me.u} • ${me.city}, ${me.country}</div></div></div>
-<textarea id="t" placeholder="What is happening, ${me.n}?"></textarea>
-<input id="pp" type="file" accept="image/*">
-<button onclick="post()">📸 Post</button>
-${posts.map((x,i)=>`<div class="post"><b>${x.u}</b><p>${x.t}</p>${x.img?`<img class="pic" src="${x.img}">`:''}<div class="actions"><button class="pink" onclick="this.textContent='❤️ Liked'">🤍 Like</button><button class="grey" onclick="chats('${x.u}')">💬 Chat</button><button class="grey" onclick="alert('Shared')">↗️ Share</button></div></div>`).join('')}
-<div class="post"><b>Ada 🇳🇬</b><p>Welcome to STEVO Lite. Let us connect with the world! 🎉🌍</p><p>❤️ 1,248 &nbsp; 💬 326 &nbsp; ↗️ 98</p></div>
-<div class="post"><b>James 🇬🇧</b><p>Hello from London! Who wants to chat? 👋</p><p>❤️ 864 &nbsp; 💬 201</p></div>
-</div>`;
-}
-function post(){
-let save=img=>{let a=JSON.parse(localStorage.posts5||'[]');a.unshift({u:me.n,t:t.value,img:img});localStorage.posts5=JSON.stringify(a);home()};
-if(pp.files[0]){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(pp.files[0])}else save('');
-}
-function meet(){
-app.innerHTML=`<div class="card"><h2>👥 Meet People Worldwide</h2>
-<input placeholder="Search name or country" oninput="document.querySelectorAll('.person').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(this.value.toLowerCase())?'block':'none')">
-${people.map(x=>`<div class="post person"><div class="row">${ava(x[0])}<div><b>${x[0]}, ${x[3]}</b> <span class="badge">Online</span><div class="small">📍 ${x[2]}, ${x[1]}</div></div></div><button onclick="chats('${x[0]}')">💬 Chat Now</button><button class="grey" onclick="this.textContent='✅ Request Sent'">➕ Add Friend</button></div>`).join('')}
-</div>`;
-}
-function chats(name='Ada'){
-app.innerHTML=`<div class="card"><button class="grey" onclick="meet()">← Back</button><h2>💬 ${name}</h2><div id="m"><div class="post">${name}: Hello ${me.n}! 👋</div></div><input id="msg" placeholder="Type a message"><button onclick="send('${name}')">Send ➤</button></div>`;
-}
-function send(name){
-if(!msg.value)return;
-m.innerHTML+=`<div class="post"><b>You:</b> ${msg.value}</div>`;msg.value='';
-setTimeout(()=>m.innerHTML+=`<div class="post">${name}: Great to meet you! 🌍</div>`,700);
-}
-function groups(){
-let gs=JSON.parse(localStorage.groups5||'["Naija Vibes 🇳🇬","World Connect 🌍","Football Fans ⚽","Music Lovers 🎵","Business Hub 💼"]');
-app.innerHTML=`<div class="card"><h2>➕ Create Group</h2><input id="gn" placeholder="Group name"><input id="gd" placeholder="Description"><button onclick="createGroup()">Create Group</button></div>
-<div class="card"><h2>👨‍👩‍👧 Groups</h2>${gs.map(x=>`<div class="post"><b>${x}</b><button onclick="this.textContent='✅ Joined'">Join Group</button><button class="grey" onclick="chats('${x}')">Open Chat</button></div>`).join('')}</div>`;
-}
-function createGroup(){
-if(!gn.value)return alert('Enter a group name');
-let gs=JSON.parse(localStorage.groups5||'[]');gs.unshift(gn.value);localStorage.groups5=JSON.stringify(gs);groups();
-}
-function profile(){
-app.innerHTML=`<div class="card" style="text-align:center">${ava(me.n,me.img)}<h2>${me.n}</h2><p>@${me.u}</p><p>📱 ${me.ph}</p><p>📍 ${me.city}, ${me.country}</p><button class="red" onclick="localStorage.removeItem('stevoMe');me=null;auth('in')">Logout</button></div>`;
-}
-me?start():auth('in');
-</script>
-</body>
-</html>
+const URL1="https://iipaoerpqlhumrjpwhki.supabase.co/rest/v1/";
+const KEY="sb_publishable_5w9ecSco3gwrN1UZ8nvAGA_MyBqEJCB";
+let me=JSON.parse(localStorage.stevo||"null"),chatWith="",timer;
+const H={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=representation"};
+async function api(p,m="GET",b){let r=await fetch(URL1+p,{method:m,headers:H,body:b?JSON.stringify(b):undefined});let t=await r.text();if(!r.ok)throw t;return t?JSON.parse(t):[]}
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const app=document.getElementById("app");
+function nav(){return `<nav><button onclick="feed()">🏠 Feed</button><button onclick="people()">👥 People</button><button onclick="groups()">👨‍👩‍👧 Groups</button><button onclick="profile()">👤 Profile</button></nav>`}
+function auth(){clearInterval(timer);app.innerHTML=`<div class="card"><h2>Welcome</h2><input id="name" placeholder="Full name"><input id="username" placeholder="Username"><input id="phone" placeholder="Phone number"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><br><button onclick="register()">Register</button><button onclick="login()">Login</button><p class="small">For login, only phone and password are needed.</p><p id="msg"></p></div>`}
+async function register(){try{let u={name:nameEl.value,username:usernameEl.value.trim(),phone:phoneEl.value.trim(),email:emailEl.value,password:passEl.value};let r=await api("stevo_users","POST",u);me=r[0];localStorage.stevo=JSON.stringify(me);feed()}catch(e){msg.innerText="Error: "+e}}
+async function login(){try{let r=await api(`stevo_users?phone=eq.${encodeURIComponent(phoneEl.value.trim())}&password=eq.${encodeURIComponent(passEl.value)}`);if(!r.length)return msg.innerText="Wrong phone or password";me=r[0];localStorage.stevo=JSON.stringify(me);feed()}catch(e){msg.innerText="Error: "+e}}
+const nameEl=()=>document.getElementById("name");
+Object.defineProperty(window,"nameEl",{get:()=>document.getElementById("name")});
+Object.defineProperty(window,"usernameEl",{get:()=>document.getElementById("username")});
+Object.defineProperty(window,"phoneEl",{get:()=>document.getElementById("phone")});
+Object.defineProperty(window,"emailEl",{get:()=>document.getElementById("email")});
+Object.defineProperty(window,"passEl",{get:()=>document.getElementById("pass")});
+Object.defineProperty(window,"msg",{get:()=>document.getElementById("msg")});
+async function feed(){clearInterval(timer);app.innerHTML=`<div class="card"><h3>Hello ${esc(me.name)}</h3><textarea id="txt" placeholder="Write a post..."></textarea><button onclick="post()">Post</button></div><div id="list">Loading...</div>`+nav();loadPosts()}
+async function loadPosts(){try{let r=await api("stevo_posts?select=*&order=id.desc");list.innerHTML=r.map(p=>`<div class="card"><b>${esc(p.name)}</b> <span class="small">@${esc(p.username)}</span><p>${esc(p.txt)}</p></div>`).join("")||"<div class='card'>No posts yet</div>"}catch(e){list.innerHTML="Error: "+esc(e)}}
+async function post(){await api("stevo_posts","POST",{name:me.name,username:me.username,txt:txt.value});feed()}
+async function people(){clearInterval(timer);app.innerHTML="<div id='list'>Loading...</div>"+nav();let r=await api("stevo_users?select=name,username,phone");list.innerHTML=r.filter(u=>u.username!=me.username).map(u=>`<div class="card"><b>${esc(u.name)}</b><br><span class="small">@${esc(u.username)}</span><br><button onclick="openChat('${esc(u.username)}')">Chat</button></div>`).join("")||"<div class='card'>No other people yet</div>"}
+function openChat(u){chatWith=u;app.innerHTML=`<div class="card"><b>Chat: ${esc(u)}</b><div id="msgs"></div><input id="txt" placeholder="Message"><button onclick="send()">Send</button></div>`+nav();loadMsgs();clearInterval(timer);timer=setInterval(loadMsgs,4000)}
+async function loadMsgs(){let r=await api(`stevo_messages?select=*&order=id.asc&or=(and(sender.eq.${me.username},receiver.eq.${chatWith}),and(sender.eq.${chatWith},receiver.eq.${me.username}))`);msgs.innerHTML=r.map(m=>`<div class="${m.sender==me.username?'me':''}"><span class="bubble ${m.sender==me.username?'':'them'}">${esc(m.txt)}</span></div>`).join("")}
+async function send(){await api("stevo_messages","POST",{sender:me.username,receiver:chatWith,txt:txt.value});txt.value="";loadMsgs()}
+async function groups(){clearInterval(timer);app.innerHTML=`<div class="card"><input id="gname" placeholder="Group name"><input id="gdesc" placeholder="Description"><button onclick="makeGroup()">Create group</button></div><div id="list"></div>`+nav();let r=await api("stevo_groups?select=*");list.innerHTML=r.map(g=>`<div class="card"><b>${esc(g.name)}</b><p>${esc(g.description)}</p><button onclick="openChat('group:${esc(g.name)}')">Open group chat</button></div>`).join("")}
+async function makeGroup(){await api("stevo_groups","POST",{name:gname.value,description:gdesc.value,owner:me.username});groups()}
+function profile(){clearInterval(timer);app.innerHTML=`<div class="card"><h2>${esc(me.name)}</h2><p>@${esc(me.username)}</p><p>${esc(me.phone)}</p><button onclick="logout()">Logout</button></div>`+nav()}
+function logout(){localStorage.removeItem("stevo");me=null;auth()}
+me?feed():auth();
+</script></body></html>
