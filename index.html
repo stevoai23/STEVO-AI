@@ -43,3 +43,7 @@ let r=await api(`stevo_messages?select=id,sender,receiver,txt&order=id.desc&limi
 r.forEach(m=>{let k=m.receiver.startsWith("group:")?m.receiver:(m.sender==me.username?m.receiver:m.sender);if(!map[k])map[k]={last:m,count:0};if(m.sender!=me.username&&m.id>(s[k]||0))map[k].count++});
 $("list").innerHTML=Object.entries(map).sort((a,b)=>b[1].last.id-a[1].last.id).map(([k,v])=>`<div class="card" onclick="openChat('${esc(k)}')"><b>${esc(k.startsWith("group:")?"👨‍👩‍👧 "+k.slice(6):k)}</b> ${v.count?`<span class="badge">${v.count}</span>`:""}<br><span class="small">${v.last.txt.startsWith("VOICE:")?"🎤 Voice note":v.last.txt.startsWith("MEDIA:")?"🖼️ Picture/video":esc(v.last.txt).slice(0,60)}</span></div>`).join("")||"<div class='card'>No chats yet</div>";checkUnread()}
 async function people(){clearInterval(timer);chatWith="";$("
+<script>
+if(typeof feed=="function"&&me)feed();
+else if(typeof auth=="function")auth();
+</script></body></html>
