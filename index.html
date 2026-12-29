@@ -11,7 +11,7 @@ button{padding:11px 15px;margin:5px 3px;border:0;border-radius:14px;background:l
 button.red{background:linear-gradient(90deg,#ff416c,#ff4b2b);color:#fff}button.pink{background:linear-gradient(90deg,#ff00aa,#ff7700);color:#fff}
 .small{color:#b9c4e6;font-size:12px}.ava{display:inline-flex;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#00ffcc,#ff00aa);color:#000;font-weight:bold;align-items:center;justify-content:center;font-size:20px;margin-right:10px;vertical-align:middle}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(7,13,36,.97);border-top:2px solid #00ffcc;padding:8px 2px}
-nav button{flex:1;background:transparent;color:#fff;font-size:12px}
+nav button{flex:1;background:transparent;color:#fff;font-size:11px}
 .badge{background:red;color:#fff;border-radius:50%;padding:1px 7px;font-size:11px;font-weight:bold}
 .me{text-align:right}.bubble{display:inline-block;padding:11px 14px;border-radius:18px;background:#26365e;margin:4px 0;max-width:86%;text-align:left;word-wrap:break-word}
 .me .bubble{background:linear-gradient(90deg,#00b386,#0077ff)}audio{width:230px}
@@ -20,7 +20,7 @@ img.media,video.media{width:100%;max-width:420px;border-radius:14px;margin:6px 0
 .comment{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 11px;margin:5px 0;font-size:14px}
 #callbox{display:none;position:fixed;inset:0;background:rgba(0,0,10,.95);z-index:9;text-align:center;padding-top:30vh}
 </style></head><body>
-<header><h1>⚡ STEVO LITE ⚡</h1><p>Chat • Voice Note • Call • Groups</p></header>
+<header><h1>⚡ STEVO LITE ⚡</h1><p>Chat • AI • Voice Note • Call • Groups</p></header>
 <div id="app">Loading...</div>
 <div id="callbox"><h2 id="calltxt">Calling...</h2><button class="red" onclick="endCall()">End Call</button></div>
 <audio id="remote" autoplay></audio>
@@ -33,15 +33,43 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 async function api(p,m="GET",b){let r=await fetch(URL_+p,{method:m,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=representation"},body:b?JSON.stringify(b):undefined});let t=await r.text();if(!r.ok)throw t;return t?JSON.parse(t):[]}
 function seen(){return JSON.parse(localStorage.seen||"{}")}
 function markSeen(chat,id){let s=seen();if(id>(s[chat]||0)){s[chat]=id;localStorage.seen=JSON.stringify(s)}}
-function nav(){return `<nav><button onclick="feed()">🏠<br>Feed</button><button onclick="chats()">💬<br>Chats ${unread?`<span class="badge">${unread}</span>`:""}</button><button onclick="people()">👥<br>People</button><button onclick="groups()">👨‍👩‍👧<br>Groups</button><button onclick="profile()">👤<br>Profile</button></nav>`}
+function nav(){return `<nav><button onclick="feed()">🏠<br>Feed</button><button onclick="chats()">💬<br>Chats ${unread?`<span class="badge">${unread}</span>`:""}</button><button onclick="aiPage()">🤖<br>AI</button><button onclick="people()">👥<br>People</button><button onclick="groups()">👨‍👩‍👧<br>Groups</button><button onclick="profile()">👤<br>Profile</button></nav>`}
 function ding(){try{let a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start();o.stop(a.currentTime+.18)}catch(e){}if(navigator.vibrate)navigator.vibrate(200)}
 async function invite(){let link="https://stevoai23.github.io/STEVO-AI/";if(navigator.share){try{await navigator.share({title:"STEVO LITE",text:"Join me on STEVO LITE",url:link})}catch(e){}}else{await navigator.clipboard.writeText(link);alert("Link copied: "+link)}}
 function mediaHtml(txt){try{let m=JSON.parse(txt.slice(6));return (m.c?`<p>${esc(m.c)}</p>`:"")+(m.k=="video"?`<video class="media" controls src="${m.d}"></video>`:`<img class="media" src="${m.d}">`)}catch(e){return esc(txt)}}
 function readMedia(file,cb){if(!file)return;if(file.type.startsWith("video")){if(file.size>8*1024*1024)return alert("Video too big. Use a short video under 8MB.");let fr=new FileReader();fr.onload=()=>cb("video",fr.result);fr.readAsDataURL(file);return}
-let img=new Image();img.onload=()=>{let c=document.createElement("canvas"),sc=Math.min(1,800/img.width);c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb("image",c.toDataURL("image/jpeg",.7))};img.src=URL.createObjectURL(file)}
+let img=new Image();img.onload=()=>{let c=document.createElement("canvas"),sc=Math.min(1,700/img.width);c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb("image",c.toDataURL("image/jpeg",.65))};img.src=URL.createObjectURL(file)}
 async function myMsgs(){let j=JSON.parse(localStorage.joined||"[]");let r=await api(`stevo_messages?select=*&order=id.asc&or=(sender.eq.${me.username},receiver.eq.${me.username})`);for(let g of j){let gr=await api(`stevo_messages?select=*&order=id.asc&receiver=eq.${encodeURIComponent("group:"+g)}`);r=r.concat(gr)}return r.sort((a,b)=>a.id-b.id)}
 async function checkUnread(){if(!me)return;try{let r=await myMsgs(),s=seen();let n=r.filter(m=>m.sender!=me.username&&m.id>(s[m.receiver.startsWith("group:")?m.receiver:m.sender]||0)).length;if(!firstCheck&&n>unread)ding();firstCheck=false;unread=n;let b=document.querySelector("nav");if(b&&chatWith=="")b.outerHTML=nav()}catch(e){}}
 setInterval(checkUnread,5000);
+/* STEVO AI */
+function aiPage(){clearInterval(timer);chatWith="";let h=JSON.parse(localStorage.aiChat||"[]");
+app.innerHTML=`<div class="card"><h3>🤖 STEVO AI</h3><p class="small">Fast assistant. Ask me anything, try: joke, motivate me, 25*4, help</p><div id="aimsgs">${h.map(m=>`<div class="${m.who=='me'?'me':''}"><span class="bubble"><b>${m.who=='me'?'You':'STEVO AI'}:</b> ${esc(m.txt)}</span></div>`).join("")||'<div><span class="bubble"><b>STEVO AI:</b> Hello '+esc(me.name||me.username)+' 👋 Ask me something.</span></div>'}</div>
+<div>${["😂 Joke","💪 Motivate me","❓ Help","🕐 Time"].map(q=>`<button class="pink" onclick="askAI('${q.slice(2)}')">${q}</button>`).join("")}</div>
+<input id="aiTxt" placeholder="Ask STEVO AI..." onkeydown="if(event.key=='Enter')askAI()"><button onclick="askAI()">Ask</button></div>`+nav();window.scrollTo(0,document.body.scrollHeight)}
+function aiBrain(q){q=q.toLowerCase().trim();let name=me.name||me.username;
+let math=q.replace(/what is|calculate|=/g,"").trim();
+if(/^[0-9+\-*/(). %]+$/.test(math)&&/[+\-*/]/.test(math)){try{return "Answer: "+Function("return ("+math+")")()}catch(e){}}
+if(q.includes("joke"))return ["Why did the phone go to school? To improve its contacts 😂","Why don't scientists trust atoms? Because they make up everything 😂","What did one wall say to the other? I'll meet you at the corner 😂"][Math.floor(Math.random()*3)];
+if(q.includes("motivat")||q.includes("sad")||q.includes("tired"))return "Listen "+name+", small steps every day beat big talk. You already built an app with real users. Keep going 💪🔥";
+if(q.includes("time"))return "Time now is "+new Date().toLocaleTimeString();
+if(q.includes("date")||q.includes("today"))return "Today is "+new Date().toDateString();
+if(q.includes("hello")||q.includes("hi")||q=="hey")return "Hello "+name+" 👋 How can I help you today?";
+if(q.includes("your name")||q.includes("who are you"))return "I am STEVO AI 🤖, the assistant inside STEVO LITE, built by the owner of this app.";
+if(q.includes("owner")||q.includes("created")||q.includes("made this"))return "STEVO LITE was created by Stevo, the owner of this app ⚡";
+if(q.includes("post")&&(q.includes("picture")||q.includes("photo")||q.includes("video")))return "Go to Feed, tap Choose file, pick picture or short video, then tap Post 🖼️";
+if(q.includes("call"))return "Go to People, tap 📞 Call beside the person. Both of you must have the app open and allow microphone.";
+if(q.includes("voice"))return "Open a chat, tap 🎤 Voice note, talk, then tap Stop and send. No time limit.";
+if(q.includes("group"))return "Tap Groups at the bottom, create a group or tap Join group 👨‍👩‍👧";
+if(q.includes("invite")||q.includes("share"))return "Tap 🔗 Invite people in Feed or People, then send the link to your friends.";
+if(q.includes("help"))return "I can do: jokes, motivation, maths like 25*4, time, date, and teach you how to use this app. Try asking: how do I call?";
+if(q.includes("thank"))return "You're welcome "+name+" 😊";
+if(q.includes("bye"))return "Bye "+name+" 👋 Come back anytime.";
+if(q.includes("love"))return "I appreciate you too ❤️ Now go post something nice in Feed.";
+if(q.includes("money")||q.includes("rich"))return "Money tip: learn one skill, use it to solve people's problem, charge small, repeat. Consistency is the secret 💰";
+if(q.includes("football")||q.includes("goal"))return "Football talk ⚽ Who is your team? Tell me and we gist.";
+return "I hear you, "+name+". I am still learning, try asking me: joke, motivate me, a maths question like 15+27, or how do I post a picture?"}
+function askAI(preset){let v=preset||$("aiTxt").value.trim();if(!v)return;let h=JSON.parse(localStorage.aiChat||"[]");h.push({who:"me",txt:v});h.push({who:"ai",txt:aiBrain(v)});localStorage.aiChat=JSON.stringify(h.slice(-50));aiPage()}
 function auth(){clearInterval(timer);chatWith="";app.innerHTML=`<div class="card"><h2>Welcome to STEVO LITE 👋</h2><input id="name" placeholder="Full name"><input id="username" placeholder="Username (no space)"><input id="phone" placeholder="Phone number"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button onclick="register()">Register</button><button class="pink" onclick="login()">Login</button><p class="small">For login, only phone and password are needed.</p><p id="msg"></p></div>`}
 async function register(){try{let r=await api("stevo_users","POST",{name:$("name").value,username:$("username").value.trim().replace(/\s+/g,""),phone:$("phone").value.trim(),email:$("email").value,password:$("pass").value});me=r[0];localStorage.stevo=JSON.stringify(me);startPeer();feed()}catch(e){$("msg").innerText="Error: "+e}}
 async function login(){try{let r=await api(`stevo_users?phone=eq.${encodeURIComponent($("phone").value.trim())}&password=eq.${encodeURIComponent($("pass").value)}`);if(!r.length)return $("msg").innerText="Wrong phone or password";me=r[0];localStorage.stevo=JSON.stringify(me);startPeer();feed()}catch(e){$("msg").innerText="Error: "+e}}
@@ -56,7 +84,7 @@ ${coms.map(c=>`<div class="comment"><b>${esc(c.username)}:</b> ${esc(c.txt.slice
 function filterPosts(){let q=$("psearch").value.toLowerCase();document.querySelectorAll(".postcard").forEach(c=>c.style.display=c.dataset.s.includes(q)?"":"none")}
 async function likePost(id,mine){if(mine)return;await api("stevo_posts","POST",{name:me.name,username:me.username,txt:"LIKE:"+id});feed()}
 async function commentPost(id){let v=$("com"+id).value.trim();if(!v)return;await api("stevo_posts","POST",{name:me.name,username:me.username,txt:"COMMENT:"+id+":"+v});feed()}
-async function post(){let f=$("pfile").files[0],cap=$("txt").value.trim();if(f){readMedia(f,async(k,d)=>{await api("stevo_posts","POST",{name:me.name,username:me.username,txt:"MEDIA:"+JSON.stringify({k:k,d:d,c:cap})});feed()});return}if(!cap)return;await api("stevo_posts","POST",{name:me.name,username:me.username,txt:cap});feed()}
+async function post(){let f=$("pfile").files[0],cap=$("txt").value.trim();if(f){readMedia(f,async(k,d)=>{try{await api("stevo_posts","POST",{name:me.name,username:me.username,txt:"MEDIA:"+JSON.stringify({k:k,d:d,c:cap})});feed()}catch(e){alert("Post failed: "+e)}});return}if(!cap)return;await api("stevo_posts","POST",{name:me.name,username:me.username,txt:cap});feed()}
 async function chats(){clearInterval(timer);chatWith="";app.innerHTML=`<div class="card"><h3>💬 Chats</h3><p class="small">New messages show with a red number</p></div><div id="list">Loading...</div>`+nav();let r=await myMsgs(),s=seen(),map={};
 r.forEach(m=>{let key=m.receiver.startsWith("group:")?m.receiver:(m.sender==me.username?m.receiver:m.sender);if(!map[key])map[key]={last:m,count:0};map[key].last=m;if(m.sender!=me.username&&m.id>(s[key]||0))map[key].count++});
 let arr=Object.entries(map).sort((a,b)=>b[1].last.id-a[1].last.id);
@@ -74,10 +102,4 @@ function startPeer(){if(!me||peer)return;peer=new Peer(peerId(me.username));peer
 async function callUser(u){startPeer();try{let s=await navigator.mediaDevices.getUserMedia({audio:true});let c=peer.call(peerId(u),s);if(!c)return alert("That person is not online. They must open the app first.");showCall(c,"Calling "+u+"...")}catch(e){alert("Allow microphone to call")}}
 function showCall(c,t){myCall=c;$("callbox").style.display="block";$("calltxt").innerText=t;c.on("stream",s=>{$("remote").srcObject=s;$("calltxt").innerText="In call 📞"});c.on("close",endCall)}
 function endCall(){if(myCall)myCall.close();myCall=null;$("callbox").style.display="none"}
-async function groups(){clearInterval(timer);chatWith="";let joined=JSON.parse(localStorage.joined||"[]");app.innerHTML=`<div class="card"><h3>👨‍👩‍👧 Groups</h3><input id="gname" placeholder="Group name"><input id="gdesc" placeholder="Description"><button onclick="makeGroup()">Create group</button></div><div id="list">Loading...</div>`+nav();let r=await api("stevo_groups?select=*");list.innerHTML=r.map(g=>`<div class="card"><span class="ava">👥</span><b>${esc(g.name)}</b><p>${esc(g.description)}</p><p class="small">Created by @${esc(g.owner)}</p>${joined.includes(g.name)?`<button onclick="openChat('group:${esc(g.name)}')">Open group chat</button>`:`<button class="pink" onclick="joinGroup('${esc(g.name)}')">➕ Join group</button>`}</div>`).join("")||"<div class='card'>No groups yet</div>";checkUnread()}
-async function joinGroup(n){let j=JSON.parse(localStorage.joined||"[]");if(!j.includes(n)){j.push(n);localStorage.joined=JSON.stringify(j);await api("stevo_messages","POST",{sender:me.username,receiver:"group:"+n,txt:"👋 joined the group"})}openChat("group:"+n)}
-async function makeGroup(){let n=$("gname").value.trim();if(!n)return;await api("stevo_groups","POST",{name:n,description:$("gdesc").value,owner:me.username});joinGroup(n)}
-function profile(){clearInterval(timer);chatWith="";app.innerHTML=`<div class="card" style="text-align:center"><span class="ava" style="width:76px;height:76px;font-size:32px">${esc((me.name||me.username||"?")[0].toUpperCase())}</span><h2>${esc(me.name)}</h2><p>@${esc(me.username)}</p><p>${esc(me.phone)}</p><button class="pink" onclick="invite()">🔗 Invite people</button><br><button class="red" onclick="logout()">Logout</button></div>`+nav();checkUnread()}
-function logout(){localStorage.removeItem("stevo");me=null;auth()}
-if(me)startPeer();me?feed():auth();
-</script></body></html>
+async function groups(){clearInterval(timer);chatWith="";let joined=JSON.parse(localStorage.joined||"[]");app.innerHTML=`<div class="card"><h3>👨‍👩‍👧 Groups</h3><input id="gname" placeholder="Group name"><input id="gdesc" placeholder="Description"><button onclick="makeGroup()">Create group</button></div><div id="list">Loading...</div>`+nav();let r=await api("stevo_groups?select=*");list.innerHTML=r.map(g=>`<div class="card"><span class="ava">👥</span><b>${esc(g.name)}</b><p>${es
