@@ -1,5 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STEVO LITE</title>
-<style>body{margin:0;font-family:Arial;background:#07122e;color:#fff}#app{padding:14px;padding-bottom:95px;max-width:560px;margin:auto}header{padding:16px;text-align:center;background:linear-gradient(90deg,#00ffcc,#0099ff,#ff00aa)}h1{margin:0}.card{background:#16224d;border:1px solid #00ffcc;border-radius:16px;padding:14px;margin:10px 0}input,textarea{width:100%;padding:13px;margin:5px 0;border-radius:10px;border:0;background:#0d1530;color:#fff;box-sizing:border-box}button{padding:10px 13px;margin:4px;border:0;border-radius:10px;background:#00e5b0;font-weight:bold}.pink{background:#ff3399;color:#fff}.red{background:#ff416c;color:#fff}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#070d24;border-top:2px solid #00ffcc}nav button{flex:1;background:none;color:#fff;font-size:11px}.badge{background:red;color:#fff;border-radius:50%;padding:1px 7px}.small{color:#b9c4e6;font-size:12px}.me{text-align:right}.bubble{display:inline-block;background:#26365e;padding:10px;border-radius:14px;margin:4px;max-width:85%;text-align:left;word-wrap:break-word}.me .bubble{background:#0077ff}img,video{width:100%;border-radius:12px}audio{width:210px}.comment{background:#0d1530;padding:8px;border-radius:10px;margin:5px 0}</style></head>
+style>body{margin:0;font-family:Arial;background:#07122e;color:#fff}#app{padding:14px;padding-bottom:95px;max-width:560px;margin:auto}header{padding:16px;text-align:center;background:linear-gradient(90deg,#00ffcc,#0099ff,#ff00aa)}h1{margin:0}.card{background:#16224d;border:1px solid #00ffcc;border-radius:16px;padding:14px;margin:10px 0}input,textarea{width:100%;padding:13px;margin:5px 0;border-radius:10px;border:0;background:#0d1530;color:#fff;box-sizing:border-box}button{padding:10px 13px;margin:4px;border:0;border-radius:10px;background:#00e5b0;font-weight:bold}.pink{background:#ff3399;color:#fff}.red{background:#ff416c;color:#fff}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#070d24;border-top:2px solid #00ffcc}nav button{flex:1;background:none;color:#fff;font-size:11px}.badge{background:red;color:#fff;border-radius:50%;padding:1px 7px}.small{color:#b9c4e6;font-size:12px}.me{text-align:right}.bubble{display:inline-block;background:#26365e;padding:10px;border-radius:14px;margin:4px;max-width:85%;text-align:left;word-wrap:break-word}.me .bubble{background:#0077ff}img,video{width:100%;border-radius:12px}audio{width:210px}.comment{background:#0d1530;padding:8px;border-radius:10px;margin:5px 0}</style></head>
 <body><header><h1>⚡ STEVO LITE ⚡</h1><p>Chat • AI • Voice • Pictures • Follow</p></header><div id="app">Opening...</div>
 <script>
 const U="https://iipaoerpqlhumrjpwhki.supabase.co/rest/v1/",K="sb_publishable_5w9ecSco3gwrN1UZ8nvAGA_MyBqEJCB";
@@ -46,23 +45,4 @@ try{let s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=
 rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
 rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());let fr=new FileReader();fr.onload=async()=>{await api("stevo_messages","POST",{sender:me.username,receiver:chatWith,txt:"VOICE:"+fr.result});$("vbtn").innerText="🎤 Voice note";loadMsgs()};fr.readAsDataURL(new Blob(chunks,{type:rec.mimeType}))};
 rec.start();sec=0;$("vbtn").innerText="⏹ Stop 0s";recT=setInterval(()=>{sec++;$("vbtn").innerText="⏹ Stop "+sec+"s"},1000)}catch(e){alert("Allow microphone")}}
-function aiPage(){clearInterval(timer);chatWith="";let h=[];try{h=JSON.parse(localStorage.aiChat||"[]")}catch(e){}
-$("app").innerHTML=`<div class="card"><h3>🤖 STEVO AI</h3>${h.map(m=>`<div class="${m.who=="me"?"me":""}"><span class="bubble"><b>${m.who=="me"?"You":"STEVO AI"}:</b> ${esc(m.txt)}</span></div>`).join("")||`<div><span class="bubble"><b>STEVO AI:</b> Hello ${esc(me.name||me.username)} 👋</span></div>`}<br><button class="pink" onclick="askAI('joke')">😂 Joke</button><button class="pink" onclick="askAI('motivate me')">💪 Motivate</button><button class="pink" onclick="askAI('help')">❓ Help</button><input id="aiTxt" placeholder="Ask, try 25*4"><button onclick="askAI()">Ask</button></div>`+nav();scrollTo(0,document.body.scrollHeight)}
-function brain(q){q=q.toLowerCase();let n=me.name||me.username,m=q.replace("what is","").replace("=","").trim();
-if(/^[0-9+\-*/(). %]+$/.test(m)&&/[+\-*/]/.test(m)){try{return "Answer: "+Function("return("+m+")")()}catch(e){}}
-if(q.includes("joke"))return "Why did the phone go to school? To improve its contacts 😂";
-if(q.includes("motivat")||q.includes("sad"))return "Keep going "+n+", small steps every day 💪";
-if(q.includes("time"))return "Time is "+new Date().toLocaleTimeString();
-if(q.includes("hello")||q=="hi")return "Hello "+n+" 👋";
-if(q.includes("who are you"))return "I am STEVO AI 🤖 made by Stevo";
-if(q.includes("picture")||q.includes("video"))return "Feed, choose picture/video, tap Post 🖼️";
-if(q.includes("follow"))return "Tap ➕ Follow on a post or in People";
-if(q.includes("help"))return "Try joke, motivate me, 15+27";
-if(q.includes("thank"))return "You're welcome 😊";
-return "I hear you "+n+". Try joke or 15+27"}
-function askAI(p){let v=p||$("aiTxt").value.trim();if(!v)return;let h=[];try{h=JSON.parse(localStorage.aiChat||"[]")}catch(e){}h.push({who:"me",txt:v},{who:"ai",txt:brain(v)});localStorage.aiChat=JSON.stringify(h.slice(-40));aiPage()}
-async function profile(){clearInterval(timer);chatWith="";$("app").innerHTML=`<div class="card" style="text-align:center"><h2>${esc(me.name)}</h2><p>@${esc(me.username)}</p><p id="counts">Loading followers...</p><button class="pink" onclick="invite()">🔗 Invite</button><br><button class="red" onclick="localStorage.removeItem('stevo');me=null;auth()">Logout</button></div>`+nav();
-let r=await api("stevo_posts?select=username,txt&order=id.desc&limit=300"),f=r.filter(p=>p.txt.startsWith("FOLLOW:"));
-$("counts").innerText=f.filter(x=>x.txt=="FOLLOW:"+me.username).length+" followers • "+f.filter(x=>x.username==me.username).length+" following";check()}
-me?feed():auth();
-</script></body></html>
+function aiPage(){clearInterval(timer);
