@@ -1,15 +1,22 @@
 {
-  "name": "STEVO-AI",
-  "short_name": "STEVO",
-  "start_url": ".",
+  "name": "STEVO LITE",
+  "short_name": "STEVO lite",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#000000",
-  "theme_color": "#000000",
+  "theme_color": "#00c853",
   "icons": [
     {
       "src": "IMG-20261229-WA6463.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "IMG-20261229-WA6463.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
