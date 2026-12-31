@@ -87,4 +87,7 @@ $("local").srcObject=myStream;$("callbox").style.display="block";$("calltxt").in
 let c=peer.call(pid(u),myStream);if(c)showCall(c);else alert("Friend not online")})}
 function showCall(c){myCall=c;$("callbox").style.display="block";$("calltxt").innerText="In call 📞📹";c.on("stream",s=>$("remote").srcObject=s);c.on("close",endCall)}
 function toggleCam(){if(!myStream)return;let t=myStream.getVideoTracks()[0];if(!t)return alert("No camera in this call");t.enabled=!t.enabled;$("cambtn").innerText=t.enabled?"📹 Camera Off":"📹 Camera On"}
-function toggleMic(){if(!myStream)return;let t=myStream.getAu
+function toggleMic(){if(!myStream)return;let t=myStream.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;$("micbtn").innerText=t.enabled?"🎤 Mic Off":"🎤 Mic On"}
+function endCall(){$("callbox").style.display="none";if(myCall){try{myCall.close()}catch(e){}myCall=null}if(myStream){myStream.getTracks().forEach(t=>t.stop());myStream=null}}
+if(me){feed();startPeer();beat()}else auth();
+</script></body></html>
